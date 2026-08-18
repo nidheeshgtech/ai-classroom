@@ -1,0 +1,122 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+// -----------------------------------------------------------------------------
+// CARD — the "bento" glass card is the single most repeated container in this
+// design system. BEM: .card, .card__icon, .card__title, .card__body, .card--*
+// -----------------------------------------------------------------------------
+.card {
+  @include glass-card();
+  padding: $space-5;
+  width: 100%;
+}
+
+.card--purple-tint {
+  box-shadow: $shadow-card-purple;
+}
+
+.card--hero {
+  border-radius: $radius-2xl;
+  padding: $space-6;
+  color: $color-text-on-brand;
+  background-image: $gradient-hero-card;
+  position: relative;
+  overflow: hidden;
+  box-shadow: $shadow-hero;
+}
+
+.card__icon-circle {
+  @include flex-center;
+  width: 48px;
+  height: 48px;
+  border-radius: $radius-full;
+  background-color: $color-ink-100;
+  flex-shrink: 0;
+}
+
+.card__title {
+  @include type($type-h4);
+  color: $color-ink-900;
+}
+
+.card__description {
+  @include type($type-body-sm);
+  color: $color-ink-700;
+}
+
+// --- Media card: image top, text block below (Recent Creations / Resource files) ---
+.media-card {
+  @include glass-card($radius-xl, $shadow-card-blue, $color-surface-card, $border-glass);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.media-card__image-wrap {
+  position: relative;
+  aspect-ratio: 340 / 128;
+  background-color: $color-ink-100;
+  overflow: hidden;
+}
+
+.media-card__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.media-card__tag {
+  position: absolute;
+  top: $space-2;
+  right: $space-2;
+  padding: $space-1 $space-2;
+  border-radius: $radius-full;
+  background-color: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(4px);
+  @include type($type-caption);
+  color: $color-ink-900;
+}
+
+.media-card__body {
+  padding: $space-4;
+  display: flex;
+  flex-direction: column;
+  gap: $space-1;
+}
+
+// --- Outline notification / list card (Notifications, Lesson Details outline) ---
+.list-card {
+  @include glass-card($radius-xl, none, rgba(255, 255, 255, 0.6), 1px solid $color-ink-200);
+  display: flex;
+  gap: $space-4;
+  padding: $space-5;
+  width: 100%;
+  position: relative;
+}
+
+.list-card--unread {
+  border-left: 4px solid $color-brand-purple;
+}
+
+.list-card__icon {
+  @include flex-center;
+  width: 48px;
+  height: 48px;
+  border-radius: $radius-full;
+  background-color: $color-ink-100;
+  flex-shrink: 0;
+}
+
+.list-card__content {
+  display: flex;
+  flex-direction: column;
+  gap: $space-2;
+  flex: 1;
+  min-width: 0;
+}
+
+.list-card__meta {
+  @include type($type-caption);
+  color: $color-ink-500;
+}

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Resource Library — EduMind AI</title>
+  <meta name="theme-color" content="#fbf8ff" />
+  <link rel="stylesheet" href="../css/main.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <a class="app-header__brand" href="home.html" aria-label="EduMind AI home">
+        <span class="material-symbols-outlined app-header__logo" aria-hidden="true">auto_awesome</span>
+        <span class="app-header__wordmark">EduMind AI</span>
+      </a>
+      <div class="app-header__actions">
+        <button class="app-header__back" type="button" aria-label="Cloud sync status">
+          <span class="material-symbols-outlined" aria-hidden="true">cloud_done</span>
+        </button>
+        <a class="app-header__avatar" href="profile.html" aria-label="Your profile">
+          <img src="../assets/images/avatar-sarah.svg" alt="" />
+        </a>
+      </div>
+    </header>
+
+    <main class="page-content">
+      <div class="container container--wide stack stack--gap-lg">
+        <header class="library-header">
+          <div class="library-header__row">
+            <div>
+              <h1 class="heading-display">Resource Library</h1>
+              <p class="text-body-lg">Manage and discover your educational materials.</p>
+            </div>
+            <div class="library-header__actions">
+              <button type="button" class="btn btn--secondary">
+                <span class="material-symbols-outlined btn__icon" aria-hidden="true" style="font-size:16px;">filter_list</span>
+                <span class="btn__label">Filter</span>
+              </button>
+              <button type="button" class="btn btn--solid-blue">
+                <span class="material-symbols-outlined btn__icon" aria-hidden="true" style="font-size:14px;">add</span>
+                <span class="btn__label">New</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="filter-chip-row" data-chip-group data-chip-mode="single" data-chip-style="solid" role="tablist" aria-label="File filters">
+            <button type="button" class="chip chip--selected-solid" data-chip aria-pressed="true"><span class="chip__label">All Files</span></button>
+            <button type="button" class="chip" style="background:rgba(255,255,255,0.85); border:1px solid rgba(194,198,213,0.3);" data-chip aria-pressed="false"><span class="chip__label">Documents</span></button>
+            <button type="button" class="chip" style="background:rgba(255,255,255,0.85); border:1px solid rgba(194,198,213,0.3);" data-chip aria-pressed="false"><span class="chip__label">Presentations</span></button>
+            <button type="button" class="chip" style="background:rgba(255,255,255,0.85); border:1px solid rgba(194,198,213,0.3);" data-chip aria-pressed="false"><span class="chip__label">Media</span></button>
+            <button type="button" class="chip" style="background:rgba(255,255,255,0.85); border:1px solid rgba(194,198,213,0.3);" data-chip aria-pressed="false"><span class="chip__label">Shared with me</span></button>
+          </div>
+        </header>
+
+        <section class="folder-grid" aria-label="Folders">
+          <a class="folder-card" href="resource-library.html">
+            <div class="folder-card__top">
+              <span class="folder-card__icon" aria-hidden="true"><span class="material-symbols-outlined">folder</span></span>
+              <button class="folder-card__menu" type="button" aria-label="Folder options" onclick="event.preventDefault()">
+                <span class="material-symbols-outlined" aria-hidden="true">more_vert</span>
+              </button>
+            </div>
+            <div>
+              <h3 class="heading-3" style="font-size:24px;">UAE MoE</h3>
+              <p class="text-caption">Official Curriculum &amp; Guidelines</p>
+            </div>
+            <div class="folder-card__footer">
+              <span>124 Items</span>
+            </div>
+          </a>
+
+          <a class="folder-card folder-card--purple" href="resource-library.html">
+            <div class="folder-card__top">
+              <span class="folder-card__icon" aria-hidden="true"><span class="material-symbols-outlined">school</span></span>
+              <button class="folder-card__menu" type="button" aria-label="Folder options" onclick="event.preventDefault()">
+                <span class="material-symbols-outlined" aria-hidden="true">more_vert</span>
+              </button>
+            </div>
+            <div class="folder-card__title-row">
+              <h3 class="heading-3" style="font-size:24px;">My Lessons</h3>
+              <span class="material-symbols-outlined" aria-hidden="true" style="font-size:14px; color:#632ce5;">auto_awesome</span>
+            </div>
+            <p class="text-caption" style="margin-top:-8px;">AI-Generated &amp; Drafts</p>
+            <div class="folder-card__footer">
+              <span>48 Items</span>
+              <span class="folder-card__badge">Updated Today</span>
+            </div>
+          </a>
+
+          <div class="storage-card">
+            <div class="storage-card__top">
+              <h3 class="text-label--eyebrow">Storage</h3>
+              <span class="material-symbols-outlined" aria-hidden="true" style="color:#727784;">cloud</span>
+            </div>
+            <div class="storage-card__stat-row">
+              <p class="storage-card__value">45<small>GB</small></p>
+              <p class="text-caption">of 100GB</p>
+            </div>
+            <div class="meter" role="progressbar" aria-valuenow="45" aria-valuemin="0" aria-valuemax="100" aria-label="Storage used">
+              <div class="meter__fill" style="width:45%;"></div>
+            </div>
+            <div class="storage-card__legend">
+              <span class="storage-card__legend-item"><span class="storage-card__dot" style="background:#00418f;"></span>Docs</span>
+              <span class="storage-card__legend-item"><span class="storage-card__dot" style="background:#632ce5;"></span>Media</span>
+            </div>
+          </div>
+        </section>
+
+        <section aria-labelledby="recent-files-heading">
+          <h2 id="recent-files-heading" class="recent-files-heading" style="margin-bottom:16px; display:block;">Recent Files</h2>
+          <div class="file-grid">
+            <a class="media-card" href="lesson-details.html">
+              <div class="media-card__image-wrap media-card__image-wrap--tint" style="background:#e4e1e9;">
+                <span class="material-symbols-outlined" aria-hidden="true" style="font-size:48px; color:#8a8e9c;">description</span>
+                <span class="media-card__tag" style="top:12px; left:12px; right:auto;">DOC</span>
+              </div>
+              <div class="media-card__body">
+                <h4 class="card__title">Grade 10 Physics Syllabus</h4>
+                <p class="text-caption">Edited 2 hours ago</p>
+              </div>
+            </a>
+            <a class="media-card" href="lesson-details.html">
+              <div class="media-card__image-wrap media-card__image-wrap--tint" style="background:#e8deff;">
+                <span class="material-symbols-outlined" aria-hidden="true" style="font-size:48px; color:#8a5cf5;">slideshow</span>
+                <span class="media-card__tag" style="top:12px; left:12px; right:auto;">PPT</span>
+              </div>
+              <div class="media-card__body">
+                <h4 class="card__title">History Lesson: Golden Age</h4>
+                <p class="text-caption">Edited yesterday</p>
+              </div>
+            </a>
+            <a class="media-card" href="lesson-details.html">
+              <div class="media-card__image-wrap media-card__image-wrap--tint" style="background:#e2e2e9;">
+                <span class="material-symbols-outlined" aria-hidden="true" style="font-size:48px; color:#8a8e9c;">image</span>
+                <span class="media-card__tag" style="top:12px; left:12px; right:auto;">PNG</span>
+              </div>
+              <div class="media-card__body">
+                <h4 class="card__title">Biology Diagram - Cell</h4>
+                <p class="text-caption">Edited last week</p>
+              </div>
+            </a>
+            <a class="media-card" href="create-lesson.html">
+              <div class="media-card__image-wrap media-card__image-wrap--tint media-card__image-wrap--ai">
+                <span class="material-symbols-outlined" aria-hidden="true" style="font-size:48px; color:#632ce5;">auto_awesome</span>
+                <span class="media-card__tag" style="top:12px; left:12px; right:auto;">QUIZ</span>
+              </div>
+              <div class="media-card__body">
+                <h4 class="card__title">Math Pop Quiz Gen <span class="material-symbols-outlined" aria-hidden="true" style="font-size:14px; color:#632ce5; vertical-align:middle;">auto_awesome</span></h4>
+                <p class="text-caption">Generated 10 mins ago</p>
+              </div>
+            </a>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <app-bottom-nav active="home"></app-bottom-nav>
+  </div>
+
+  <script type="module" src="../js/app.js"></script>
+</body>
+</html>

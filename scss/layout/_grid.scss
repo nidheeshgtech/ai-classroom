@@ -1,0 +1,61 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+// -----------------------------------------------------------------------------
+// BENTO GRID — the recurring "cards that reflow from 1 to 2 columns" pattern
+// seen on Home (AI Studio), Teacher Setup (subject chips), Profile, Resource
+// Library. Mobile = single column stack; tablet+ = 2-column grid.
+// -----------------------------------------------------------------------------
+.bento-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $space-4;
+
+  @include tablet {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.bento-grid--desktop-3 {
+  @include desktop {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+// A cell that should always take the full row (e.g. the subscription card on
+// Profile, the "massive create card" on Home) even inside a 2-col grid.
+.bento-grid__full {
+  grid-column: 1 / -1;
+}
+
+// -----------------------------------------------------------------------------
+// CHIP ROW — horizontally-scrollable on mobile, wraps on tablet+
+// (Grade Level picker on Create Lesson, Curriculum picker on Teacher Setup)
+// -----------------------------------------------------------------------------
+.chip-row {
+  display: flex;
+  gap: $space-2;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: $space-1;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  @include tablet {
+    flex-wrap: wrap;
+    overflow-x: visible;
+  }
+}
+
+.chip-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: $space-3;
+
+  @include tablet {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

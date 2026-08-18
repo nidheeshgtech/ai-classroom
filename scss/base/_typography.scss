@@ -1,0 +1,122 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+// -----------------------------------------------------------------------------
+// BASE TYPOGRAPHY — element defaults; components override via .heading-*/.text-*
+// utility classes defined here so pages don't repeat font rules inline.
+// -----------------------------------------------------------------------------
+body {
+  font-family: $font-family-base;
+  color: $color-ink-900;
+  background-color: $color-surface-app;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: $font-family-base;
+}
+
+.heading-display {
+  @include type($type-display);
+  color: $color-ink-900;
+}
+
+.heading-display--tight {
+  @include type($type-display-tight);
+}
+
+.heading-1-sm {
+  @include type($type-h1-sm);
+}
+
+.heading-2-lg {
+  @include type($type-h2-lg);
+}
+
+.heading-2 {
+  @include type($type-h2);
+}
+
+.heading-3 {
+  @include type($type-h3);
+}
+
+.heading-4 {
+  @include type($type-h4);
+}
+
+.text-body-lg {
+  @include type($type-body-lg);
+  color: $color-ink-700;
+}
+
+.text-body {
+  @include type($type-body);
+  color: $color-ink-700;
+}
+
+.text-body-sm {
+  @include type($type-body-sm);
+  color: $color-ink-700;
+}
+
+.text-label {
+  @include type($type-label);
+}
+
+// Small uppercase "eyebrow" section header used inside cards (e.g. "Lesson
+// Parameters", "Storage") — standard neutral label style, promoted here so
+// pages stop reinventing it with one-off inline text-transform/color.
+.text-label--eyebrow {
+  @include type($type-label);
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: $color-ink-700;
+}
+
+.text-caption {
+  @include type($type-caption);
+  color: $color-ink-700;
+}
+
+.text-stat {
+  @include type($type-stat);
+  color: $color-brand-blue-dark;
+}
+
+// Theme modifier — dark-surface screens (Splash, AI Loading, Classroom Mode)
+// flip ink colors without redefining every rule.
+.theme-dark {
+  background-color: $color-surface-app-dark;
+
+  .heading-display,
+  .heading-1-sm,
+  .heading-2-lg,
+  .heading-2,
+  .heading-3,
+  .heading-4 {
+    color: $color-text-on-dark;
+  }
+
+  .text-body-lg,
+  .text-body,
+  .text-body-sm,
+  .text-caption {
+    color: $color-text-on-dark-secondary;
+  }
+}
+
+.u-visually-hidden {
+  @include visually-hidden;
+}
+
+.u-gradient-text {
+  background-image: $gradient-text-copilot;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}

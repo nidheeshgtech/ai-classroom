@@ -1,0 +1,164 @@
+// =============================================================================
+// DESIGN TOKENS — AI Classroom Creator (EduMind AI)
+// Source of truth: Figma file E9ZJNGm6lBe58stq56AD3U
+// Every value below was read directly from Figma design context (get_design_context)
+// across Splash, Home Dashboard, Create Lesson, Teacher Setup and Onboarding screens.
+// Do not hand-tune these — if a value looks off, re-check the Figma node, don't guess.
+// =============================================================================
+
+// -----------------------------------------------------------------------------
+// COLOR — brand
+// -----------------------------------------------------------------------------
+$color-brand-blue:        #0058bc; // primary action gradient start / slider accent
+$color-brand-blue-dark:   #00418f; // wordmark, links, "View all", stat numbers
+$color-brand-purple:      #7c4dff; // active nav pill, bright accent
+$color-brand-purple-deep: #632ce5; // gradient partner, selected chip border
+$color-brand-purple-ink:  #20005f; // text on light-purple selected chip
+
+// COLOR — neutrals / ink
+$color-ink-900: #1b1b20; // primary text, headings (light theme)
+$color-ink-700: #424753; // secondary text / descriptions
+$color-ink-500: #727784; // placeholder / tertiary text
+$color-ink-300: #c2c6d5; // borders (medium), unselected step dots
+$color-ink-200: #e4e1e9; // borders (light), avatar ring
+$color-ink-100: #eae7ee; // chip/icon-circle surface tint
+
+// COLOR — surfaces
+$color-surface-app:      #fbf8ff; // light-theme app background
+$color-surface-app-dark: #1b1b20; // dark-theme app background (Splash, Loading, Classroom Mode)
+$color-surface-card:     rgba(255, 255, 255, 0.85); // glass "bento" card
+$color-surface-card-alt: rgba(255, 255, 255, 0.8);
+$color-surface-input:    #f6f2fa; // pill input fill (Teacher Setup)
+$color-surface-chip-selected: #e8deff; // selected chip fill
+
+// COLOR — text on dark
+$color-text-on-dark:           #fbf8ff;
+$color-text-on-dark-secondary: rgba(228, 225, 233, 0.8);
+
+// COLOR — text on brand fills
+$color-text-on-brand:      #ffffff;
+$color-text-on-brand-soft: #fcf6ff;
+$color-text-on-blue-chip:  #c3d4ff; // selected "Lecture" segmented text
+
+// COLOR — misc tints used in gradients / glows
+$color-tint-slider-track: #d8e2ff;
+$color-tint-glow-blue:    #0058bc;
+$color-tint-glow-purple:  #7c4dff;
+
+// -----------------------------------------------------------------------------
+// GRADIENTS
+// -----------------------------------------------------------------------------
+$gradient-cta:        linear-gradient(135deg, #{$color-brand-blue} 0%, #{$color-brand-purple-deep} 100%);
+$gradient-cta-alt:     linear-gradient(170deg, #{$color-brand-blue-dark} 0%, #{$color-brand-purple-deep} 100%);
+$gradient-hero-card:  linear-gradient(138deg, #{$color-brand-purple-deep} 0%, #{$color-brand-blue-dark} 100%);
+$gradient-icon-glow:  linear-gradient(135deg, rgba(0, 88, 188, 0.2) 0%, rgba(124, 77, 255, 0.2) 100%);
+$gradient-text-copilot: linear-gradient(90deg, #{$color-brand-blue-dark}, #{$color-brand-purple-deep});
+$gradient-onboarding-bg: radial-gradient(circle at 0 0, #f3eff7 0%, #fbf8ff 40%, #e8deff 100%);
+
+// -----------------------------------------------------------------------------
+// TYPOGRAPHY
+// -----------------------------------------------------------------------------
+$font-family-base: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+$font-family-icons: 'Material Symbols Outlined';
+
+$font-weight-regular:   400;
+$font-weight-medium:    500;
+$font-weight-semibold:  600;
+$font-weight-bold:      700;
+$font-weight-extrabold: 800;
+
+// Type scale: [font-size, line-height, letter-spacing, weight]
+$type-display:      (48px, 56px, -0.96px, $font-weight-extrabold); // page hero H1
+$type-display-tight: (48px, 56px, -1.2px,  $font-weight-extrabold); // centered hero H1 (Splash/Onboarding)
+$type-h1-sm:         (28px, 34px, -0.56px, $font-weight-bold);      // compact page H1 (Teacher Setup)
+$type-h2-lg:          (28px, 34px, 0,       $font-weight-bold);      // big card heading ("Create New Lesson")
+$type-h2:            (24px, 32px, 0,       $font-weight-semibold);  // form-section heading
+$type-h3:            (24px, 32px, 0,       $font-weight-semibold);  // list/section heading ("AI Studio")
+$type-h4:             (14px, 20px, 0.14px,  $font-weight-semibold);  // card title
+$type-body-lg:       (18px, 28px, 0,       $font-weight-regular);
+$type-body:          (16px, 24px, 0,       $font-weight-regular);
+$type-body-sm:       (14px, 20px, 0,       $font-weight-regular);
+$type-label:          (14px, 20px, 0.14px,  $font-weight-semibold);  // input labels, buttons
+$type-caption:        (12px, 16px, 0.24px,  $font-weight-medium);    // meta text, tags
+$type-stat:           (24px, 32px, 0,       $font-weight-semibold);  // "45m" duration value
+$type-button-lg:      (24px, 32px, 0,       $font-weight-semibold);  // "Generate Lesson"
+
+// -----------------------------------------------------------------------------
+// SPACING SCALE (px)
+// -----------------------------------------------------------------------------
+$space-1:  4px;
+$space-2:  8px;
+$space-3:  12px;
+$space-4:  16px;
+$space-5:  24px; // primary page gutter (mobile)
+$space-6:  32px;
+$space-7:  40px;
+$space-8:  48px;
+$space-9:  56px;
+$space-10: 64px;
+$space-11: 96px; // space below fixed header before content starts
+$space-12: 120px; // space above fixed bottom nav
+
+// -----------------------------------------------------------------------------
+// RADIUS SCALE
+// -----------------------------------------------------------------------------
+$radius-sm:   12px;
+$radius-md:   16px;
+$radius-lg:   24px;
+$radius-xl:   32px; // standard bento card
+$radius-2xl:  48px; // hero / large card, big CTA card
+$radius-3xl:  66px; // splash icon badge (one-off, kept as token for fidelity)
+$radius-full: 9999px; // pills, avatars, nav
+
+// -----------------------------------------------------------------------------
+// SHADOWS
+// -----------------------------------------------------------------------------
+$shadow-header:        0 1px 2px 0 rgba(0, 0, 0, 0.05);
+$shadow-card-blue:      0 8px 32px 0 rgba(0, 88, 188, 0.05);
+$shadow-card-purple:   0 8px 32px 0 rgba(99, 44, 229, 0.05);
+$shadow-nav-bar:       0 8px 32px 0 rgba(99, 44, 229, 0.15);
+$shadow-nav-active:    0 10px 15px -3px rgba(99, 44, 229, 0.2), 0 4px 6px -4px rgba(99, 44, 229, 0.2);
+$shadow-icon-active:   0 10px 15px -3px rgba(0, 65, 143, 0.3), 0 4px 6px -4px rgba(0, 65, 143, 0.3);
+$shadow-button-purple: 0 8px 24px 0 rgba(99, 44, 229, 0.3);
+$shadow-button-blue:   0 8px 24px -6px rgba(0, 88, 188, 0.4);
+$shadow-chip-selected: 0 4px 8px rgba(99, 44, 229, 0.15);
+$shadow-hero:          0 32px 64px -24px rgba(0, 65, 143, 0.15);
+$shadow-inset-sheen:   inset 0 1px 1px 0 rgba(255, 255, 255, 0.4);
+
+// -----------------------------------------------------------------------------
+// BLUR
+// -----------------------------------------------------------------------------
+$blur-badge:  2px;
+$blur-card:   10px;
+$blur-header: 12px;
+$blur-navbar: 20px;
+$blur-glow:   60px;
+
+// -----------------------------------------------------------------------------
+// BORDERS
+// -----------------------------------------------------------------------------
+$border-glass:         1px solid rgba(255, 255, 255, 0.4);
+$border-glass-strong:  1px solid rgba(255, 255, 255, 0.8);
+$border-input:         2px solid $color-ink-200;
+$border-chip-selected: 2px solid $color-brand-purple-deep;
+
+// -----------------------------------------------------------------------------
+// LAYOUT / BREAKPOINTS
+// -----------------------------------------------------------------------------
+$breakpoint-tablet:  768px;
+$breakpoint-desktop: 1200px;
+
+// Content max-widths captured directly from the Figma frames' own responsive
+// containers — the file already designs for these column widths at each size.
+$container-mobile:  100%;
+$container-tablet:   680px;
+$container-desktop: 1024px;
+
+// -----------------------------------------------------------------------------
+// COMPONENT METRICS
+// -----------------------------------------------------------------------------
+$header-height:        64px;
+$bottom-nav-height:    74px; // touch target row incl. vertical padding
+$bottom-nav-item-size:  48px;
+$bottom-nav-max-width: 448px;
+$page-gutter:          $space-5; // 24px mobile side padding

@@ -1,0 +1,48 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+// -----------------------------------------------------------------------------
+// CHIP — multi/single-select pill used on Create Lesson (grade level) and
+// Teacher Setup (curriculum / grade / subject pickers).
+// Two selected treatments exist in the Figma file and are both preserved:
+//   .chip--selected-solid  → filled brand-purple (Create Lesson horizontal list)
+//   .chip--selected-outline → light-purple fill + purple ring (Teacher Setup)
+// -----------------------------------------------------------------------------
+.chip {
+  @include button-reset;
+  @include flex-center($space-1);
+  flex-shrink: 0;
+  padding: $space-3 $space-5;
+  border-radius: $radius-full;
+  background-color: $color-ink-100;
+  border: 1px solid transparent;
+  color: $color-ink-700;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+
+  .chip__label {
+    @include type($type-label);
+    color: inherit;
+    text-align: center;
+  }
+}
+
+.chip--selected-solid {
+  background-color: $color-brand-purple;
+  color: $color-text-on-brand-soft;
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.05);
+}
+
+.chip--selected-outline {
+  background-color: $color-surface-chip-selected;
+  border-color: $color-brand-purple-deep;
+  border-width: 2px;
+  color: $color-brand-purple-ink;
+  box-shadow: $shadow-chip-selected;
+  transform: scale(1.05);
+}
+
+.chip--unselected {
+  border: 1px solid $color-ink-300;
+  background-color: $color-surface-app;
+  color: $color-ink-900;
+}

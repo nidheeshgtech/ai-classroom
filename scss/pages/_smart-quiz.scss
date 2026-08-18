@@ -1,0 +1,10 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+// -----------------------------------------------------------------------------
+// SMART QUIZ — a sibling flow of Create Lesson under the same "AI Studio"
+// umbrella. Reuses the exact same form-card/chip/slider/segmented components
+// (lesson-form-header, form-card, config-row, generate-action, etc. from
+// components/ and pages/_create-lesson.scss) rather than duplicating them —
+// nothing quiz-specific needed its own styling.
+// -----------------------------------------------------------------------------

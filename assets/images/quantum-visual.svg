@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 190" width="340" height="190" role="img" aria-label="Abstract illustration of wave-particle duality">
+  <defs>
+    <linearGradient id="qbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#eef1ff"/>
+      <stop offset="1" stop-color="#e8deff"/>
+    </linearGradient>
+  </defs>
+  <rect width="340" height="190" fill="url(#qbg)"/>
+  <path d="M10 95 Q 50 40, 90 95 T 170 95 T 250 95 T 330 95" stroke="#0058bc" stroke-width="3" fill="none" opacity="0.6"/>
+  <path d="M10 110 Q 50 155, 90 110 T 170 110 T 250 110 T 330 110" stroke="#7c4dff" stroke-width="3" fill="none" opacity="0.6"/>
+  <g fill="#632ce5">
+    <circle cx="90" cy="95" r="5"/>
+    <circle cx="170" cy="95" r="5"/>
+    <circle cx="250" cy="95" r="5"/>
+  </g>
+</svg>

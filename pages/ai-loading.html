@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Generating your lesson — EduMind AI</title>
+  <meta name="theme-color" content="#303035" />
+  <link rel="stylesheet" href="../css/main.css" />
+</head>
+<body>
+  <main class="ai-loading" aria-live="polite">
+    <div class="ai-loading__glow" aria-hidden="true"></div>
+
+    <div class="ai-loading__content">
+      <div class="ai-orb" aria-hidden="true">
+        <div class="ai-orb__outer"></div>
+        <div class="ai-orb__mid"></div>
+        <div class="ai-orb__particle"></div>
+        <div class="ai-orb__particle ai-orb__particle--2"></div>
+        <div class="ai-orb__core">
+          <span class="material-symbols-outlined">psychology</span>
+        </div>
+      </div>
+
+      <div class="stack stack--gap-sm" style="align-items:center;">
+        <p class="ai-loading__percent" id="overall-percent">26%</p>
+        <h1 class="ai-loading__title">Symphonizing your<br />lesson&hellip;</h1>
+        <p class="ai-loading__body">Structuring modules, generating insights, and organizing media.</p>
+      </div>
+
+      <div class="ai-progress-card">
+        <div class="ai-progress-card__row">
+          <span>Generating Structure</span>
+          <span class="ai-progress-card__pct" id="step-percent">64%</span>
+        </div>
+        <div class="ai-progress-track">
+          <div class="ai-progress-track__fill" id="step-fill" style="width:64%;"></div>
+        </div>
+      </div>
+
+      <button type="button" class="ai-loading__cancel" onclick="window.location.href='create-lesson.html'">
+        <span class="material-symbols-outlined" aria-hidden="true" style="font-size:16px;">close</span>
+        <span class="btn__label">Cancel Generation</span>
+      </button>
+    </div>
+  </main>
+
+  <script type="module" src="../js/app.js"></script>
+  <script type="module">
+    // Simple demo progression — a real build swaps this for actual generation
+    // job status polling.
+    let overall = 26;
+    let step = 64;
+    const overallEl = document.getElementById('overall-percent');
+    const stepEl = document.getElementById('step-percent');
+    const fillEl = document.getElementById('step-fill');
+
+    const interval = setInterval(() => {
+      overall = Math.min(100, overall + 4);
+      step = Math.min(100, step + 6);
+      overallEl.textContent = `${overall}%`;
+      stepEl.textContent = `${step}%`;
+      fillEl.style.width = `${step}%`;
+
+      if (overall >= 100) {
+        clearInterval(interval);
+        setTimeout(() => { window.location.href = 'lesson-details.html'; }, 500);
+      }
+    }, 500);
+  </script>
+</body>
+</html>

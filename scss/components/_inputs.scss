@@ -1,0 +1,146 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+// -----------------------------------------------------------------------------
+// INPUT FIELD — two floating-label treatments exist in the Figma file:
+//   .field--pill    → filled pill input (Teacher Setup: School Name)
+//   .field--underline → transparent underline input (Create Lesson: Topic)
+// Both use a real <label> + <input> pair (not divs) for accessibility; the
+// Figma "floating label sitting on the border" look is done with CSS only.
+// -----------------------------------------------------------------------------
+.field {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.field__label {
+  @include type($type-label);
+  color: $color-ink-700;
+  position: absolute;
+  left: $space-5;
+  top: 30px;
+  transform: translateY(-50%);
+  pointer-events: none;
+  transition: transform 0.15s ease, font-size 0.15s ease, top 0.15s ease;
+}
+
+.field__input {
+  width: 100%;
+  height: 60px;
+  border-radius: $radius-full;
+  border: 2px solid transparent;
+  background-color: $color-surface-input;
+  padding: 30px $space-5 $space-2;
+  color: $color-ink-900;
+  @include type($type-body);
+
+  &:focus {
+    outline: none;
+    border-color: $color-brand-blue;
+  }
+
+  &:focus + .field__label,
+  &:not(:placeholder-shown) + .field__label {
+    top: 16px;
+    font-size: 11px;
+  }
+}
+
+.field--underline {
+  .field__input {
+    height: 50px;
+    border-radius: 0;
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid $color-ink-200;
+    padding: 0 0 $space-2;
+    @include type($type-body-lg);
+    color: $color-ink-900;
+
+    &::placeholder {
+      color: $color-ink-500;
+    }
+
+    &:focus {
+      border-bottom-color: $color-brand-blue;
+    }
+  }
+
+  .field__label {
+    position: static;
+    order: -1;
+    transform: none;
+    margin-bottom: $space-2;
+    @include type($type-body-lg);
+    color: $color-ink-500;
+  }
+}
+
+// -----------------------------------------------------------------------------
+// TEXTAREA — script editor (AI Video Generator)
+// -----------------------------------------------------------------------------
+.field__textarea {
+  width: 100%;
+  min-height: 200px;
+  border-radius: $radius-lg;
+  border: 1px solid $color-ink-200;
+  background-color: $color-surface-app;
+  padding: $space-3;
+  resize: vertical;
+  @include type($type-body-sm);
+  color: $color-ink-900;
+
+  &::placeholder {
+    color: $color-ink-500;
+  }
+
+  &:focus {
+    outline: none;
+    border-color: $color-brand-blue;
+  }
+}
+
+// -----------------------------------------------------------------------------
+// SLIDER — range input styled to match the Duration slider on Create Lesson
+// -----------------------------------------------------------------------------
+.slider {
+  width: 100%;
+  height: 4px;
+  border-radius: $radius-full;
+  background-color: $color-tint-slider-track;
+  appearance: none;
+  cursor: pointer;
+
+  &::-webkit-slider-thumb {
+    appearance: none;
+    width: 24px;
+    height: 24px;
+    border-radius: $radius-full;
+    background: #fff;
+    border: 2px solid $color-brand-blue;
+    box-shadow: 0 2px 8px 0 rgba(0, 88, 188, 0.3);
+  }
+
+  &::-moz-range-thumb {
+    width: 24px;
+    height: 24px;
+    border-radius: $radius-full;
+    background: #fff;
+    border: 2px solid $color-brand-blue;
+    box-shadow: 0 2px 8px 0 rgba(0, 88, 188, 0.3);
+  }
+}
+
+.slider-field__row {
+  @include flex-between;
+  margin-bottom: $space-2;
+}
+
+.slider-field__scale {
+  @include flex-between;
+  margin-top: $space-2;
+  @include type($type-caption);
+  color: $color-ink-500;
+}

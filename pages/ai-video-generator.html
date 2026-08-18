@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>AI Video Generator — EduMind AI</title>
+  <meta name="theme-color" content="#fbf8ff" />
+  <link rel="stylesheet" href="../css/main.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="video-gen-header">
+      <div class="video-gen-header__start">
+        <a class="video-gen-header__back" href="lesson-details.html" aria-label="Go back">
+          <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
+        </a>
+        <span class="video-gen-header__wordmark">EduMind<br />AI</span>
+      </div>
+      <div class="video-gen-header__actions">
+        <button type="button" class="btn btn--secondary">
+          <span class="material-symbols-outlined btn__icon" aria-hidden="true" style="font-size:16px;">save</span>
+          <span class="btn__label">Save Project</span>
+        </button>
+        <a class="app-header__avatar" href="profile.html" aria-label="Your profile">
+          <img src="../assets/images/avatar-sarah.svg" alt="" />
+        </a>
+      </div>
+    </header>
+
+    <main class="page-content" style="padding-top: 0;">
+      <div class="container stack stack--gap-lg" style="padding-top: 24px;">
+        <figure class="video-preview">
+          <div class="video-preview__frame">
+            <img class="video-preview__poster" src="../assets/images/video-preview-poster.svg" alt="Preview of AI presenter avatar on the Advanced Neural Networks slide" />
+            <button type="button" class="video-preview__play" aria-label="Play preview">
+              <span class="material-symbols-outlined" aria-hidden="true">play_arrow</span>
+            </button>
+            <span class="video-preview__duration">00:00 / 1:00</span>
+          </div>
+        </figure>
+
+        <section class="card" aria-labelledby="avatar-heading">
+          <div class="gen-section__label">
+            <span class="material-symbols-outlined" aria-hidden="true">face</span>
+            <h2 id="avatar-heading" class="text-label">Avatar</h2>
+          </div>
+          <div class="avatar-select-row" role="radiogroup" aria-label="Choose presenter avatar">
+            <button type="button" class="avatar-option avatar-option--selected" role="radio" aria-checked="true" aria-label="Sarah">
+              <img src="../assets/images/avatar-sarah.svg" alt="" />
+              <span class="avatar-option__badge" aria-hidden="true"><span class="material-symbols-outlined">check</span></span>
+            </button>
+            <button type="button" class="avatar-option" role="radio" aria-checked="false" aria-label="Marcus">
+              <img src="../assets/images/avatar-marcus.svg" alt="" />
+            </button>
+            <button type="button" class="avatar-option" role="radio" aria-checked="false" aria-label="Aisha">
+              <img src="../assets/images/avatar-aisha.svg" alt="" />
+            </button>
+            <button type="button" class="avatar-option avatar-option--add" aria-label="Add a new avatar">
+              <span class="material-symbols-outlined" aria-hidden="true">add</span>
+            </button>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="voice-tone-heading">
+          <div class="gen-section__label">
+            <span class="material-symbols-outlined" aria-hidden="true">graphic_eq</span>
+            <h2 id="voice-tone-heading" class="text-label">Voice &amp; Tone</h2>
+          </div>
+
+          <div class="voice-tone-field">
+            <div class="voice-tone-field__row">
+              <span class="text-body-sm">Energy</span>
+              <output class="voice-tone-field__value" id="energy-value" for="energy">High</output>
+            </div>
+            <input
+              class="slider slider--glow"
+              type="range"
+              id="energy"
+              name="energy"
+              min="0"
+              max="100"
+              step="1"
+              value="80"
+              data-slider
+              data-slider-output="#energy-value"
+              data-slider-labels="Low,Balanced,High"
+              aria-label="Energy level"
+            />
+            <div class="slider-field__scale">
+              <span>Calm</span>
+              <span>Energetic</span>
+            </div>
+          </div>
+
+          <div class="voice-tone-field">
+            <div class="voice-tone-field__row">
+              <span class="text-body-sm">Formality</span>
+              <output class="voice-tone-field__value" id="formality-value" for="formality">Casual</output>
+            </div>
+            <input
+              class="slider slider--glow"
+              type="range"
+              id="formality"
+              name="formality"
+              min="0"
+              max="100"
+              step="1"
+              value="25"
+              data-slider
+              data-slider-output="#formality-value"
+              data-slider-labels="Casual,Neutral,Formal"
+              aria-label="Formality level"
+            />
+            <div class="slider-field__scale">
+              <span>Casual</span>
+              <span>Formal</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="script-editor-heading">
+          <div class="script-editor__header">
+            <h2 id="script-editor-heading" class="script-editor__title">Script<br />Editor</h2>
+            <span class="script-editor__time-pill">
+              <span class="material-symbols-outlined" aria-hidden="true" style="font-size:14px;">schedule</span>
+              1:00 Est.
+            </span>
+          </div>
+
+          <div class="script-editor__toolbar">
+            <button type="button" class="btn btn--secondary btn--translate">
+              <span class="material-symbols-outlined btn__icon" aria-hidden="true" style="font-size:15px;">translate</span>
+              <span class="btn__label">Translate</span>
+            </button>
+            <button type="button" class="btn btn--enhance-ai">
+              <span class="material-symbols-outlined btn__icon" aria-hidden="true">auto_awesome</span>
+              <span class="btn__label">Enhance with AI</span>
+            </button>
+          </div>
+
+          <label class="u-visually-hidden" for="script-textarea">Video script</label>
+          <textarea
+            class="field__textarea"
+            id="script-textarea"
+            name="script"
+            placeholder="Hi everyone! Today we're diving into the fascinating world of neural networks and backpropagation..."
+          >Hi everyone! Today we're diving into the fascinating world of neural networks and backpropagation. By the end of this lesson, you'll understand how machines learn from their mistakes.</textarea>
+        </section>
+
+        <div class="generate-video-action">
+          <button type="button" class="btn btn--primary" id="generate-video-btn">
+            <span class="material-symbols-outlined btn__icon" aria-hidden="true" style="font-size:20px;">movie</span>
+            <span class="btn__label">Generate Video</span>
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <app-bottom-nav active="create"></app-bottom-nav>
+  </div>
+
+  <script type="module" src="../js/app.js"></script>
+  <script type="module">
+    document.getElementById('generate-video-btn').addEventListener('click', () => {
+      window.location.href = 'ai-loading.html';
+    });
+
+    document.querySelectorAll('.avatar-option[role="radio"]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.avatar-option[role="radio"]').forEach((b) => {
+          b.classList.remove('avatar-option--selected');
+          b.setAttribute('aria-checked', 'false');
+          b.querySelector('.avatar-option__badge')?.remove();
+        });
+        btn.classList.add('avatar-option--selected');
+        btn.setAttribute('aria-checked', 'true');
+        const badge = document.createElement('span');
+        badge.className = 'avatar-option__badge';
+        badge.setAttribute('aria-hidden', 'true');
+        badge.innerHTML = '<span class="material-symbols-outlined">check</span>';
+        btn.appendChild(badge);
+      });
+    });
+  </script>
+</body>
+</html>

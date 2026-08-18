@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Classroom Mode — EduMind AI</title>
+  <meta name="theme-color" content="#121214" />
+  <link rel="stylesheet" href="../css/main.css" />
+</head>
+<body>
+  <div class="classroom">
+    <header class="classroom-header">
+      <span class="classroom-header__brand">
+        <span class="material-symbols-outlined" aria-hidden="true">auto_awesome</span>
+        <span class="app-header__wordmark">EduMind AI</span>
+      </span>
+      <div class="classroom-header__actions">
+        <span class="classroom-live"><span class="classroom-live__dot" aria-hidden="true"></span>LIVE</span>
+        <button class="classroom-header__icon-btn" type="button" aria-label="More options">
+          <span class="material-symbols-outlined" aria-hidden="true">more_vert</span>
+        </button>
+        <a class="classroom-header__icon-btn" href="lesson-details.html" aria-label="End class and return to lesson details">
+          <span class="material-symbols-outlined" aria-hidden="true">close</span>
+        </a>
+      </div>
+    </header>
+
+    <main class="classroom-canvas">
+      <figure class="slide-preview">
+        <img class="slide-preview__bg" src="../assets/images/slide-neural-network.svg" alt="" />
+        <div class="slide-preview__top">
+          <span class="slide-preview__pill">Slide 12 of 45</span>
+          <span class="slide-preview__pill">
+            <span class="material-symbols-outlined" aria-hidden="true" style="font-size:14px;">schedule</span>
+            24:10
+          </span>
+        </div>
+        <figcaption class="slide-preview__bottom">
+          <h1 class="slide-preview__title">Advanced Neural Networks</h1>
+          <p class="slide-preview__subtitle">Introduction to backpropagation</p>
+        </figcaption>
+      </figure>
+
+      <div class="classroom-controls-area">
+        <div class="voice-orb" role="status" aria-label="Voice assistant listening">
+          <div class="voice-orb__glow" aria-hidden="true"></div>
+          <div class="voice-orb__ring">
+            <span class="material-symbols-outlined" aria-hidden="true">mic</span>
+            <span class="voice-orb__label">Listening&hellip;</span>
+          </div>
+        </div>
+
+        <div class="action-grid">
+          <button type="button" class="btn btn--circle-lg">
+            <span class="action-grid__icon" aria-hidden="true"><span class="material-symbols-outlined">gps_fixed</span></span>
+            <span class="btn__label">Laser<br />Pointer</span>
+          </button>
+          <button type="button" class="btn btn--circle-lg">
+            <span class="action-grid__icon" aria-hidden="true"><span class="material-symbols-outlined">bar_chart</span></span>
+            <span class="btn__label">Start<br />Poll</span>
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <nav class="classroom-controls" aria-label="Presentation controls">
+      <button class="classroom-controls__icon-btn" type="button" aria-label="Previous slide">
+        <span class="material-symbols-outlined" aria-hidden="true">chevron_left</span>
+      </button>
+      <button class="classroom-controls__primary" type="button">
+        <span class="btn__label">Next Slide</span>
+        <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+      </button>
+      <button class="classroom-controls__icon-btn" type="button" aria-label="More controls">
+        <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+      </button>
+    </nav>
+  </div>
+
+  <script type="module" src="../js/app.js"></script>
+</body>
+</html>

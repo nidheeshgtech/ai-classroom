@@ -1,0 +1,297 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+// -----------------------------------------------------------------------------
+// AI VIDEO GENERATOR (Figma node 17:3661)
+// Header wraps "EduMind AI" onto two lines here and adds a "Save Project"
+// pill before the avatar — a distinct shape from the shared <app-header>
+// variants, so this screen composes bespoke header markup (same pattern
+// used on Lesson Details / Resource Library / Profile).
+// -----------------------------------------------------------------------------
+.video-gen-header {
+  min-height: $header-height;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-3;
+  padding: $space-3 $space-5;
+  background-color: rgba(251, 248, 255, 0.8);
+  backdrop-filter: blur($blur-header);
+  border-bottom: 1px solid rgba(228, 225, 233, 0.6);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.video-gen-header__start {
+  @include flex-center($space-3);
+  min-width: 0;
+}
+
+.video-gen-header__back {
+  @include flex-center;
+  width: 40px;
+  height: 40px;
+  border-radius: $radius-full;
+  color: $color-ink-900;
+  flex-shrink: 0;
+}
+
+.video-gen-header__wordmark {
+  font-family: $font-family-base;
+  font-weight: $font-weight-bold;
+  font-size: 16px;
+  line-height: 18px;
+  color: $color-brand-blue-dark;
+}
+
+.video-gen-header__actions {
+  @include flex-center($space-3);
+  flex-shrink: 0;
+}
+
+// -----------------------------------------------------------------------------
+// VIDEO PREVIEW
+// -----------------------------------------------------------------------------
+.video-preview {
+  position: relative;
+  border-radius: $radius-xl;
+  overflow: hidden;
+  background-color: $color-ink-900;
+  box-shadow: $shadow-card-purple;
+}
+
+.video-preview__frame {
+  position: relative;
+  aspect-ratio: 390 / 220;
+  width: 100%;
+}
+
+.video-preview__poster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.video-preview__play {
+  @include button-reset;
+  @include flex-center;
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 64px;
+  height: 64px;
+  border-radius: $radius-full;
+  background-color: rgba(255, 255, 255, 0.9);
+  color: $color-brand-blue-dark;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+
+  .material-symbols-outlined {
+    font-size: 28px;
+  }
+}
+
+.video-preview__duration {
+  position: absolute;
+  bottom: $space-3;
+  right: $space-3;
+  padding: 3px $space-2;
+  border-radius: $radius-sm;
+  background-color: rgba(0, 0, 0, 0.55);
+  @include type($type-caption);
+  color: #fff;
+}
+
+// -----------------------------------------------------------------------------
+// SHARED SECTION HEADING (used by Avatar / Voice & Tone / Script Editor cards)
+// -----------------------------------------------------------------------------
+.gen-section__label {
+  @include flex-center($space-2);
+  justify-content: flex-start;
+  color: $color-ink-700;
+  margin-bottom: $space-4;
+
+  .material-symbols-outlined {
+    font-size: 18px;
+    color: $color-brand-blue-dark;
+  }
+
+  span.text-label {
+    color: $color-ink-700;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+  }
+}
+
+// -----------------------------------------------------------------------------
+// AVATAR SELECTOR
+// -----------------------------------------------------------------------------
+.avatar-select-row {
+  display: flex;
+  gap: $space-4;
+  flex-wrap: wrap;
+}
+
+.avatar-option {
+  @include button-reset;
+  position: relative;
+  width: 64px;
+  height: 64px;
+  border-radius: $radius-full;
+  flex-shrink: 0;
+  opacity: 0.7;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+
+  img {
+    width: 100%;
+    height: 100%;
+    border-radius: $radius-full;
+    object-fit: cover;
+    display: block;
+  }
+}
+
+.avatar-option--selected {
+  opacity: 1;
+
+  img {
+    border: 3px solid $color-brand-blue-dark;
+    padding: 2px;
+  }
+}
+
+.avatar-option__badge {
+  @include flex-center;
+  position: absolute;
+  bottom: -2px;
+  right: -2px;
+  width: 20px;
+  height: 20px;
+  border-radius: $radius-full;
+  background-color: $color-brand-blue-dark;
+  border: 2px solid $color-surface-card;
+
+  .material-symbols-outlined {
+    font-size: 12px;
+    color: #fff;
+  }
+}
+
+.avatar-option--add {
+  @include flex-center;
+  border: 2px dashed $color-ink-300;
+  color: $color-ink-500;
+  background-color: transparent;
+  opacity: 1;
+
+  .material-symbols-outlined {
+    font-size: 24px;
+  }
+}
+
+// -----------------------------------------------------------------------------
+// VOICE & TONE — two labeled range sliders
+// -----------------------------------------------------------------------------
+.voice-tone-field + .voice-tone-field {
+  margin-top: $space-5;
+}
+
+.voice-tone-field__row {
+  @include flex-between;
+  margin-bottom: $space-2;
+}
+
+.voice-tone-field__value {
+  @include type($type-label);
+  color: $color-brand-blue-dark;
+}
+
+.slider--glow {
+  &::-webkit-slider-thumb {
+    box-shadow: 0 0 0 4px rgba(0, 88, 188, 0.15), 0 2px 8px 0 rgba(0, 88, 188, 0.4);
+  }
+
+  &::-moz-range-thumb {
+    box-shadow: 0 0 0 4px rgba(0, 88, 188, 0.15), 0 2px 8px 0 rgba(0, 88, 188, 0.4);
+  }
+}
+
+// -----------------------------------------------------------------------------
+// SCRIPT EDITOR
+// -----------------------------------------------------------------------------
+.script-editor__header {
+  @include flex-between;
+  align-items: flex-start;
+  margin-bottom: $space-4;
+}
+
+.script-editor__title {
+  font-family: $font-family-base;
+  font-weight: $font-weight-bold;
+  font-size: 24px;
+  line-height: 28px;
+  color: $color-ink-900;
+}
+
+.script-editor__time-pill {
+  @include flex-center($space-1);
+  flex-shrink: 0;
+  padding: $space-1 $space-3;
+  border-radius: $radius-full;
+  background-color: $color-ink-100;
+  @include type($type-caption);
+  color: $color-ink-700;
+}
+
+.script-editor__toolbar {
+  display: flex;
+  gap: $space-3;
+  margin-bottom: $space-3;
+  flex-wrap: wrap;
+}
+
+.btn--translate {
+  padding: $space-2 $space-4;
+
+  .btn__label {
+    @include type($type-caption);
+    color: $color-ink-900;
+  }
+}
+
+.btn--enhance-ai {
+  padding: $space-2 $space-4;
+  background-color: $color-surface-chip-selected;
+
+  .btn__label {
+    @include type($type-caption);
+    background-image: $gradient-text-copilot;
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+  }
+
+  .material-symbols-outlined {
+    color: $color-brand-purple-deep;
+    font-size: 15px;
+  }
+}
+
+.generate-video-action {
+  display: flex;
+  justify-content: center;
+  padding-top: $space-3;
+  padding-bottom: $space-4;
+
+  .btn {
+    width: 100%;
+  }
+
+  @include tablet {
+    .btn {
+      width: auto;
+    }
+  }
+}

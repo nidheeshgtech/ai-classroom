@@ -1,0 +1,105 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+// -----------------------------------------------------------------------------
+// TEACHER SETUP (Figma node 17:3297)
+// -----------------------------------------------------------------------------
+.setup-page {
+  position: relative;
+  overflow-x: hidden;
+}
+
+.setup-page__glow {
+  position: absolute;
+  border-radius: $radius-full;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.setup-page__glow--top {
+  width: 195px;
+  height: 195px;
+  top: -88px;
+  left: -39px;
+  background-color: rgba(205, 189, 255, 0.3);
+  filter: blur(60px);
+}
+
+.setup-page__glow--bottom {
+  width: 234px;
+  height: 234px;
+  top: 700px;
+  right: -39px;
+  background-color: rgba(173, 198, 255, 0.2);
+  filter: blur(70px);
+}
+
+.setup-header {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: $space-2;
+  margin-bottom: $space-8;
+}
+
+.setup-card {
+  @include glass-card($radius-xl, $shadow-card-purple, rgba(255, 255, 255, 0.8), 1px solid #fff);
+  position: relative;
+  overflow: hidden;
+  padding: $space-5;
+}
+
+.setup-card__decor {
+  position: absolute;
+  top: -16px;
+  right: -16px;
+  width: 128px;
+  height: 128px;
+  border-radius: $radius-full;
+  background-color: rgba(99, 44, 229, 0.1);
+  filter: blur(20px);
+  pointer-events: none;
+}
+
+.setup-section {
+  display: flex;
+  flex-direction: column;
+  gap: $space-2;
+
+  & + & {
+    margin-top: $space-8;
+  }
+}
+
+.setup-section__heading {
+  @include flex-center($space-2);
+  justify-content: flex-start;
+
+  .material-symbols-outlined {
+    color: $color-ink-900;
+    font-size: 22px;
+  }
+
+  h2 {
+    @include type($type-h2);
+    color: $color-ink-900;
+  }
+}
+
+.setup-section__hint {
+  @include type($type-body);
+  color: $color-ink-700;
+}
+
+.setup-fields {
+  display: flex;
+  flex-direction: column;
+  gap: $space-4;
+  margin-top: $space-2;
+}
+
+.setup-action {
+  border-top: 1px solid $color-ink-200;
+  padding-top: $space-5;
+  margin-top: $space-8;
+}

@@ -1,0 +1,45 @@
+// =============================================================================
+// MAIN — AI Classroom Creator (EduMind AI) mobile-first stylesheet entry point
+// 7-1-style architecture: abstracts -> base -> layout -> components -> pages
+// =============================================================================
+
+// Abstracts (variables/mixins emit no CSS on their own — imported by every
+// other partial via relative @use; listed here only for documentation)
+// @use 'abstracts/variables';
+// @use 'abstracts/mixins';
+
+// Base
+@use 'base/reset';
+@use 'base/fonts';
+@use 'base/typography';
+
+// Layout
+@use 'layout/container';
+@use 'layout/grid';
+
+// Components
+@use 'components/buttons';
+@use 'components/chips';
+@use 'components/cards';
+@use 'components/inputs';
+@use 'components/progress';
+@use 'components/header';
+@use 'components/bottom-nav';
+@use 'components/badges';
+@use 'components/modals';
+
+// Pages (screen-specific overrides only — everything reusable lives above)
+@use 'pages/splash';
+@use 'pages/onboarding';
+@use 'pages/home';
+@use 'pages/create-lesson';
+@use 'pages/smart-quiz';
+@use 'pages/worksheets';
+@use 'pages/lesson-details';
+@use 'pages/teacher-setup';
+@use 'pages/notifications';
+@use 'pages/classroom-mode';
+@use 'pages/resource-library';
+@use 'pages/profile';
+@use 'pages/ai-video-generator';
+@use 'pages/ai-loading';

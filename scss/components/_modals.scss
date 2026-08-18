@@ -1,0 +1,68 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+// -----------------------------------------------------------------------------
+// MODAL / BOTTOM SHEET — not present in the current 12 Figma screens, but
+// required by the component library (dialogs, confirmations, filter sheets
+// will need it). Built to match the established glass/bento language so it
+// drops in without visually clashing once a screen needs it.
+// -----------------------------------------------------------------------------
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background-color: rgba(27, 27, 32, 0.4);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+
+  @include tablet {
+    align-items: center;
+  }
+}
+
+.modal {
+  @include glass-card($radius-2xl, $shadow-hero, #fff, none);
+  width: 100%;
+  max-width: 480px;
+  padding: $space-6;
+  max-height: 90vh;
+  overflow-y: auto;
+
+  // Mobile: bottom sheet (rounded top corners only)
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+
+  @include tablet {
+    border-radius: $radius-2xl;
+  }
+}
+
+.modal__header {
+  @include flex-between;
+  margin-bottom: $space-4;
+}
+
+.modal__title {
+  @include type($type-h2);
+}
+
+.modal__close {
+  @include button-reset;
+  @include flex-center;
+  width: 32px;
+  height: 32px;
+  border-radius: $radius-full;
+  background-color: $color-ink-100;
+}
+
+.modal__body {
+  @include type($type-body);
+}
+
+.modal__actions {
+  display: flex;
+  gap: $space-3;
+  margin-top: $space-6;
+}

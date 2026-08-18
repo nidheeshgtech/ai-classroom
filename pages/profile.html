@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Profile — EduMind AI</title>
+  <meta name="theme-color" content="#fbf8ff" />
+  <link rel="stylesheet" href="../css/main.css" />
+</head>
+<body>
+  <div class="app-shell profile-page">
+    <app-header variant="brand" avatar-src="../assets/images/avatar-sarah.svg"></app-header>
+
+    <main class="page-content">
+      <div class="container stack stack--gap-lg">
+        <section class="profile-hero">
+          <span class="profile-hero__avatar"><img src="../assets/images/avatar-sarah.svg" alt="" /></span>
+          <h1 class="profile-hero__name">
+            Sarah Chen
+            <span class="material-symbols-outlined" aria-hidden="true">edit</span>
+          </h1>
+          <p class="profile-hero__role">Grade 8 Math &amp; Computer Science Teacher</p>
+          <button type="button" class="btn btn--primary-sm">
+            <span class="material-symbols-outlined btn__icon" aria-hidden="true" style="font-size:14px;">edit</span>
+            <span class="btn__label">Edit Profile</span>
+          </button>
+        </section>
+
+        <div class="profile-grid">
+          <div class="subscription-card" style="grid-column:1 / -1;">
+            <div class="subscription-card__glow" aria-hidden="true"></div>
+            <div class="subscription-card__label">
+              <span class="material-symbols-outlined" aria-hidden="true" style="font-size:16px;">workspace_premium</span>
+              <span class="text-label">Subscription</span>
+            </div>
+            <h2 class="subscription-card__plan">EduMind Pro Plus</h2>
+            <p class="subscription-card__meta">Active until October 24, 2024</p>
+            <div class="credits-panel">
+              <div class="credits-panel__row">
+                <span>AI Processing Credits</span>
+                <span class="credits-panel__value">8,450 / 10,000</span>
+              </div>
+              <div class="meter" role="progressbar" aria-valuenow="84.5" aria-valuemin="0" aria-valuemax="100" aria-label="AI processing credits used">
+                <div class="meter__fill" style="width:84.5%;"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="impact-card">
+            <div class="impact-card__label">
+              <span class="material-symbols-outlined" aria-hidden="true" style="font-size:16px;">bar_chart</span>
+              <span class="text-label">Impact</span>
+            </div>
+            <div class="impact-stat">
+              <div>
+                <p class="text-caption">Modules Generated</p>
+                <p class="impact-stat__value">142</p>
+              </div>
+              <span class="impact-stat__delta">
+                <span class="material-symbols-outlined" aria-hidden="true" style="font-size:12px;">arrow_upward</span>
+                12%
+              </span>
+            </div>
+            <div class="impact-stat">
+              <div>
+                <p class="text-caption">Students Reached</p>
+                <p class="impact-stat__value impact-stat__value--md">3.4k</p>
+              </div>
+              <span class="material-symbols-outlined" aria-hidden="true" style="color:#c2c6d5;">groups</span>
+            </div>
+          </div>
+
+          <div class="preferences-card">
+            <div class="preferences-card__label">
+              <span class="material-symbols-outlined" aria-hidden="true" style="font-size:20px;">settings</span>
+              <span class="text-label">Preferences</span>
+            </div>
+
+            <button type="button" class="pref-item">
+              <span class="pref-item__left">
+                <span class="pref-item__icon" aria-hidden="true"><span class="material-symbols-outlined" style="font-size:18px;">notifications</span></span>
+                <span class="pref-item__text">
+                  <span class="pref-item__title">Notifications</span>
+                  <span class="pref-item__desc">Push, Email, SMS</span>
+                </span>
+              </span>
+              <span class="material-symbols-outlined" aria-hidden="true" style="font-size:16px; color:#c2c6d5;">chevron_right</span>
+            </button>
+
+            <button type="button" class="pref-item">
+              <span class="pref-item__left">
+                <span class="pref-item__icon" aria-hidden="true"><span class="material-symbols-outlined" style="font-size:18px;">shield</span></span>
+                <span class="pref-item__text">
+                  <span class="pref-item__title">Security</span>
+                  <span class="pref-item__desc">Password, 2FA</span>
+                </span>
+              </span>
+              <span class="material-symbols-outlined" aria-hidden="true" style="font-size:16px; color:#c2c6d5;">chevron_right</span>
+            </button>
+
+            <button type="button" class="pref-item">
+              <span class="pref-item__left">
+                <span class="pref-item__icon" aria-hidden="true"><span class="material-symbols-outlined" style="font-size:18px;">language</span></span>
+                <span class="pref-item__text">
+                  <span class="pref-item__title">Language &amp; Region</span>
+                  <span class="pref-item__desc">English (US)</span>
+                </span>
+              </span>
+              <span class="material-symbols-outlined" aria-hidden="true" style="font-size:16px; color:#c2c6d5;">chevron_right</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="logout-row">
+          <button type="button" class="btn btn--logout">
+            <span class="material-symbols-outlined btn__icon" aria-hidden="true" style="font-size:18px;">logout</span>
+            <span class="btn__label">Log Out</span>
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <app-bottom-nav active="profile"></app-bottom-nav>
+  </div>
+
+  <script type="module" src="../js/app.js"></script>
+</body>
+</html>

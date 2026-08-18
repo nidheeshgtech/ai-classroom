@@ -1,0 +1,123 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+// -----------------------------------------------------------------------------
+// NOTIFICATIONS (Figma node 17:4019)
+// -----------------------------------------------------------------------------
+.notif-page-title {
+  @include type($type-display);
+  color: $color-ink-900;
+}
+
+.notif-section {
+  display: flex;
+  flex-direction: column;
+  gap: $space-4;
+
+  & + & {
+    margin-top: $space-4;
+  }
+}
+
+.notif-section__row {
+  @include flex-between;
+}
+
+.notif-section__heading {
+  font-family: $font-family-base;
+  font-weight: $font-weight-bold;
+  font-size: 28px;
+  line-height: 34px;
+  color: $color-ink-900;
+}
+
+.notif-card {
+  @include glass-card($radius-xl, $shadow-card-blue, rgba(255, 255, 255, 0.85), 1px solid #fff);
+  display: flex;
+  gap: $space-4;
+  padding: $space-5;
+  width: 100%;
+  position: relative;
+}
+
+.notif-card--unread {
+  background-color: #fff;
+  box-shadow: 0 12px 40px 0 rgba(0, 88, 188, 0.12);
+  border-left: 4px solid $color-brand-blue-dark;
+}
+
+.notif-card--read {
+  opacity: 0.85;
+}
+
+.notif-card__icon {
+  @include flex-center;
+  width: 48px;
+  height: 48px;
+  border-radius: $radius-full;
+  flex-shrink: 0;
+  background-color: $color-ink-100;
+
+  .material-symbols-outlined {
+    color: $color-ink-700;
+  }
+}
+
+.notif-card--unread .notif-card__icon {
+  background-color: transparent;
+  color: $color-brand-blue-dark;
+
+  .material-symbols-outlined {
+    color: $color-brand-blue-dark;
+  }
+}
+
+.notif-card__body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: $space-1;
+}
+
+.notif-card__row {
+  @include flex-between;
+  align-items: flex-start;
+  gap: $space-2;
+}
+
+.notif-card__title {
+  font-family: $font-family-base;
+  color: $color-ink-900;
+}
+
+.notif-card--unread .notif-card__title {
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: $font-weight-semibold;
+}
+
+.notif-card--read .notif-card__title {
+  font-size: 18px;
+  line-height: 28px;
+  font-weight: $font-weight-semibold;
+}
+
+.notif-card__time {
+  @include type($type-caption);
+  color: $color-ink-500;
+  flex-shrink: 0;
+}
+
+.notif-card--unread .notif-card__time {
+  color: $color-brand-blue-dark;
+}
+
+.notif-card__desc {
+  @include type($type-body);
+  color: $color-ink-700;
+}
+
+.notif-card__action {
+  margin-top: $space-2;
+}

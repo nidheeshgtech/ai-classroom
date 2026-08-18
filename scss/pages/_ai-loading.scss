@@ -1,0 +1,200 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+// -----------------------------------------------------------------------------
+// AI GENERATION LOADING (Figma node 17:3399)
+// Note: this screen's dark surface (#303035) is a distinct, lighter charcoal
+// than Splash/Classroom Mode's #1b1b20 — kept as its own value rather than
+// forced onto the shared dark token, since Figma specifies it separately.
+// -----------------------------------------------------------------------------
+.ai-loading {
+  min-height: 100vh;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+  background-color: #303035;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: $space-11 $space-5;
+}
+
+.ai-loading__glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 50%, rgba(124, 77, 255, 0.15) 0%, rgba(124, 77, 255, 0) 70%);
+  pointer-events: none;
+}
+
+.ai-loading__content {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 512px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $space-8;
+}
+
+.ai-orb {
+  position: relative;
+  width: 256px;
+  height: 256px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ai-orb__outer {
+  position: absolute;
+  inset: 0;
+  border-radius: $radius-full;
+  background-image: $gradient-icon-glow;
+  mix-blend-mode: screen;
+  opacity: 0.6;
+}
+
+.ai-orb__mid {
+  position: absolute;
+  inset: 16px;
+  border-radius: $radius-full;
+  background-color: $color-brand-purple;
+  mix-blend-mode: screen;
+  opacity: 0.5;
+}
+
+.ai-orb__particle {
+  position: absolute;
+  border-radius: $radius-full;
+  background-color: #fff;
+  box-shadow: 0 0 10px 0 #fff;
+  width: 8px;
+  height: 8px;
+  top: 40px;
+  left: 40px;
+  animation: orbit 4s linear infinite;
+}
+
+.ai-orb__particle--2 {
+  width: 6px;
+  height: 6px;
+  bottom: 48px;
+  right: 64px;
+  background-color: #adc6ff;
+  box-shadow: 0 0 8px 0 #adc6ff;
+  top: auto;
+  left: auto;
+  animation-duration: 5s;
+  animation-direction: reverse;
+}
+
+@keyframes orbit {
+  from { transform: rotate(0deg) translateX(0); }
+  to { transform: rotate(360deg) translateX(0); }
+}
+
+.ai-orb__core {
+  width: 128px;
+  height: 128px;
+  border-radius: $radius-xl;
+  background-image: $gradient-icon-glow, $gradient-cta;
+  background-image: $gradient-cta;
+  transform: rotate(45deg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  filter: drop-shadow(0 0 20px rgba(124, 77, 255, 0.5));
+  animation: pulse-scale 3s ease-in-out infinite;
+
+  .material-symbols-outlined {
+    transform: rotate(-45deg);
+    color: #fff;
+    font-size: 48px;
+  }
+}
+
+@keyframes pulse-scale {
+  0%, 100% { transform: rotate(45deg) scale(1); }
+  50% { transform: rotate(45deg) scale(1.05); }
+}
+
+.ai-loading__percent {
+  @include type($type-h3);
+  color: #cdbdff;
+  text-align: center;
+}
+
+.ai-loading__title {
+  font-family: $font-family-base;
+  font-weight: $font-weight-bold;
+  font-size: 28px;
+  line-height: 34px;
+  letter-spacing: -0.7px;
+  text-align: center;
+  background-image: linear-gradient(126deg, #c3d4ff 0%, #cdbdff 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.ai-loading__body {
+  @include type($type-body);
+  color: rgba(198, 198, 205, 0.7);
+  text-align: center;
+  max-width: 280px;
+}
+
+.ai-progress-card {
+  width: 100%;
+  max-width: 384px;
+  border-radius: $radius-2xl;
+  padding: $space-5;
+  background-color: rgba(48, 48, 53, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur($blur-card);
+}
+
+.ai-progress-card__row {
+  @include flex-between;
+  margin-bottom: $space-2;
+  @include type($type-caption);
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: $color-ink-300;
+}
+
+.ai-progress-card__pct {
+  color: #cdbdff;
+}
+
+.ai-progress-track {
+  height: 8px;
+  border-radius: $radius-full;
+  background-color: rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  overflow: hidden;
+}
+
+.ai-progress-track__fill {
+  height: 100%;
+  border-radius: $radius-full;
+  background-image: $gradient-icon-glow, $gradient-cta;
+  background-image: $gradient-cta;
+  filter: drop-shadow(0 0 7.5px rgba(124, 77, 255, 0.6));
+  transition: width 0.6s ease;
+}
+
+.ai-loading__cancel {
+  @include button-reset;
+  @include flex-center($space-2);
+  padding: $space-3 $space-5;
+  border-radius: $radius-full;
+  color: $color-ink-300;
+
+  .btn__label {
+    @include type($type-label);
+    color: $color-ink-300;
+  }
+}

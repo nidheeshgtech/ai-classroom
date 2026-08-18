@@ -1,0 +1,5 @@
+node_modules/
+_sass_extract/
+_to_delete/
+.DS_Store
+sass-watch.log

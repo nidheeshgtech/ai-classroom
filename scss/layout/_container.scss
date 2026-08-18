@@ -1,0 +1,77 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+// -----------------------------------------------------------------------------
+// APP SHELL — every screen is: fixed header, scrollable content, floating nav.
+// Mobile-first: base rules are iPhone; tablet/desktop widen the content column
+// only — the header/nav chrome behavior does not change above mobile except
+// where a screen's Figma frame explicitly says otherwise (see page partials).
+// -----------------------------------------------------------------------------
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.page-content {
+  flex: 1;
+  width: 100%;
+  padding-left: $page-gutter;
+  padding-right: $page-gutter;
+  padding-top: $space-11; // clears the fixed 64px header
+  padding-bottom: $space-12; // clears the floating bottom nav
+
+  @include tablet {
+    padding-left: $space-6;
+    padding-right: $space-6;
+  }
+}
+
+// -----------------------------------------------------------------------------
+// CONTAINER — centers content and caps its width once we're past phone size.
+// Widths below are lifted directly from the Figma frames' own max-w-* values.
+// -----------------------------------------------------------------------------
+.container {
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+
+  @include tablet {
+    max-width: $container-tablet;
+  }
+
+  @include desktop {
+    max-width: $container-desktop;
+  }
+}
+
+.container--narrow {
+  @include tablet {
+    max-width: 600px;
+  }
+}
+
+.container--wide {
+  @include tablet {
+    max-width: 768px;
+  }
+
+  @include desktop {
+    max-width: 1280px;
+  }
+}
+
+// -----------------------------------------------------------------------------
+// STACK — vertical rhythm helper (sections within a page)
+// -----------------------------------------------------------------------------
+.stack {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.stack--gap-sm { gap: $space-2; }
+.stack--gap-md { gap: $space-4; }
+.stack--gap-lg { gap: $space-6; }
+.stack--gap-xl { gap: $space-8; }

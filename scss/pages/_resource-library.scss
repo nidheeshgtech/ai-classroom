@@ -1,0 +1,194 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+// -----------------------------------------------------------------------------
+// RESOURCE LIBRARY (Figma node 17:3836)
+// -----------------------------------------------------------------------------
+.library-header {
+  display: flex;
+  flex-direction: column;
+  gap: $space-4;
+}
+
+.library-header__row {
+  @include flex-between;
+  flex-wrap: wrap;
+  gap: $space-4;
+}
+
+.library-header__actions {
+  display: flex;
+  gap: $space-2;
+}
+
+.filter-chip-row {
+  display: flex;
+  gap: $space-2;
+  overflow-x: auto;
+  scrollbar-width: none;
+  margin: 0 (-$page-gutter);
+  padding: 0 $page-gutter;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.folder-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $space-4;
+
+  @include tablet {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.folder-card {
+  @include glass-card($radius-2xl, none, rgba(255, 255, 255, 0.85), 1px solid rgba(255, 255, 255, 0.6));
+  border-top: 4px solid $color-brand-blue-dark;
+  padding: $space-5;
+  display: flex;
+  flex-direction: column;
+  gap: $space-4;
+}
+
+.folder-card--purple {
+  border-top-color: $color-brand-purple-deep;
+}
+
+.folder-card__top {
+  @include flex-between;
+}
+
+.folder-card__icon {
+  @include flex-center;
+  width: 48px;
+  height: 48px;
+  border-radius: $radius-full;
+  background-color: $color-tint-slider-track;
+
+  .material-symbols-outlined {
+    color: $color-brand-blue-dark;
+    font-size: 22px;
+  }
+}
+
+.folder-card--purple .folder-card__icon {
+  background-color: $color-surface-chip-selected;
+
+  .material-symbols-outlined {
+    color: $color-brand-purple-deep;
+  }
+}
+
+.folder-card__menu {
+  @include button-reset;
+  color: $color-ink-500;
+}
+
+.folder-card__title-row {
+  @include flex-center($space-2);
+  justify-content: flex-start;
+}
+
+.folder-card__footer {
+  @include flex-between;
+  border-top: 1px solid rgba(194, 198, 213, 0.2);
+  padding-top: $space-4;
+  @include type($type-caption);
+  color: $color-ink-500;
+}
+
+.folder-card__badge {
+  padding: $space-1 $space-2;
+  border-radius: $radius-full;
+  background-color: $color-surface-chip-selected;
+  color: $color-brand-purple-deep;
+  @include type($type-caption);
+}
+
+.storage-card {
+  @include glass-card();
+  padding: $space-5;
+}
+
+.storage-card__top {
+  @include flex-between;
+  margin-bottom: $space-4;
+}
+
+.storage-card__stat-row {
+  @include flex-between;
+  align-items: flex-end;
+  margin-bottom: $space-2;
+}
+
+.storage-card__value {
+  font-family: $font-family-base;
+  font-weight: $font-weight-bold;
+  font-size: 32px;
+  color: $color-ink-900;
+
+  small {
+    font-weight: $font-weight-regular;
+    font-size: 16px;
+    color: $color-ink-500;
+    margin-left: 2px;
+  }
+}
+
+.storage-card__legend {
+  display: flex;
+  gap: $space-4;
+  margin-top: $space-4;
+}
+
+.storage-card__legend-item {
+  @include flex-center($space-1);
+  @include type($type-caption);
+  color: $color-ink-700;
+}
+
+.storage-card__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: $radius-full;
+}
+
+.recent-files-heading {
+  font-family: $font-family-base;
+  font-weight: $font-weight-bold;
+  font-size: 32px;
+  line-height: 40px;
+  letter-spacing: -0.32px;
+  color: $color-ink-900;
+}
+
+.file-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $space-4;
+
+  @include tablet {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include desktop {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.media-card__image-wrap--tint {
+  @include flex-center;
+}
+
+.media-card__image-wrap--ai {
+  background-color: rgba(99, 44, 229, 0.06);
+}
+
+.media-card__tag--floating {
+  position: static;
+  align-self: flex-start;
+  margin: $space-3;
+}

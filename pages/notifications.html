@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Notifications — EduMind AI</title>
+  <meta name="theme-color" content="#fbf8ff" />
+  <link rel="stylesheet" href="../css/main.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <app-header variant="brand" avatar-src="../assets/images/avatar-sarah.svg"></app-header>
+
+    <main class="page-content">
+      <div class="container container--narrow stack stack--gap-lg">
+        <header class="stack stack--gap-sm">
+          <h1 class="notif-page-title">Notifications</h1>
+          <p class="text-body-lg">Your latest updates, categorized for clarity.</p>
+        </header>
+
+        <section class="notif-section" aria-labelledby="ai-updates-heading">
+          <div class="notif-section__row">
+            <h2 id="ai-updates-heading" class="notif-section__heading">AI Updates</h2>
+            <button type="button" class="btn btn--text" data-mark-all-read><span class="btn__label">Mark all as read</span></button>
+          </div>
+
+          <article class="notif-card notif-card--unread">
+            <span class="notif-card__icon" aria-hidden="true"><span class="material-symbols-outlined">insights</span></span>
+            <div class="notif-card__body">
+              <div class="notif-card__row">
+                <h3 class="notif-card__title">New Essay Grading Model Active</h3>
+                <span class="notif-card__time">Just now</span>
+              </div>
+              <p class="notif-card__desc">
+                The AI grading assistant has been updated to v4.2. It now provides deeper
+                stylistic feedback on historical essays.
+              </p>
+              <button type="button" class="btn btn--solid-blue notif-card__action" data-mark-read>
+                <span class="btn__label">Review Changes</span>
+              </button>
+            </div>
+          </article>
+
+          <article class="notif-card notif-card--read">
+            <span class="notif-card__icon" aria-hidden="true"><span class="material-symbols-outlined">description</span></span>
+            <div class="notif-card__body">
+              <div class="notif-card__row">
+                <h3 class="notif-card__title">Weekly Lesson Plan Generated</h3>
+                <span class="notif-card__time">2h ago</span>
+              </div>
+              <p class="notif-card__desc">Your proposed lesson plan for 'Advanced Calculus' is ready for review.</p>
+            </div>
+          </article>
+        </section>
+
+        <section class="notif-section" aria-labelledby="student-activity-heading">
+          <h2 id="student-activity-heading" class="notif-section__heading">Student Activity</h2>
+
+          <article class="notif-card notif-card--read">
+            <span class="notif-card__icon" aria-hidden="true"><span class="material-symbols-outlined">assignment_late</span></span>
+            <div class="notif-card__body">
+              <div class="notif-card__row">
+                <h3 class="notif-card__title">Late Submission: Emily Chen</h3>
+                <span class="notif-card__time">Yesterday</span>
+              </div>
+              <p class="notif-card__desc">Emily has submitted 'Physics Lab Report 3' (2 days late).</p>
+            </div>
+          </article>
+
+          <article class="notif-card notif-card--read">
+            <span class="notif-card__icon" aria-hidden="true"><span class="material-symbols-outlined">help</span></span>
+            <div class="notif-card__body">
+              <div class="notif-card__row">
+                <h3 class="notif-card__title">Question on Discussion Board</h3>
+                <span class="notif-card__time">Yesterday</span>
+              </div>
+              <p class="notif-card__desc">Marcus Johnson asked a question regarding the upcoming midterm format.</p>
+            </div>
+          </article>
+        </section>
+
+        <section class="notif-section" aria-labelledby="system-heading">
+          <h2 id="system-heading" class="notif-section__heading">System</h2>
+
+          <article class="notif-card notif-card--read">
+            <span class="notif-card__icon" aria-hidden="true"><span class="material-symbols-outlined">build</span></span>
+            <div class="notif-card__body">
+              <div class="notif-card__row">
+                <h3 class="notif-card__title">Scheduled Maintenance</h3>
+                <span class="notif-card__time">Oct 24</span>
+              </div>
+              <p class="notif-card__desc">EduMind will be briefly offline for scheduled maintenance this Sunday at 2:00 AM EST.</p>
+            </div>
+          </article>
+        </section>
+      </div>
+    </main>
+
+    <app-bottom-nav active="notifications"></app-bottom-nav>
+  </div>
+
+  <script type="module" src="../js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,113 @@
+@use 'sass:math';
+@use 'sass:list';
+@use 'variables' as *;
+
+// -----------------------------------------------------------------------------
+// RESPONSIVE — mobile-first. Base styles target iPhone; these mixins add on top.
+// -----------------------------------------------------------------------------
+@mixin tablet {
+  @media (min-width: $breakpoint-tablet) {
+    @content;
+  }
+}
+
+@mixin desktop {
+  @media (min-width: $breakpoint-desktop) {
+    @content;
+  }
+}
+
+// -----------------------------------------------------------------------------
+// TYPOGRAPHY — apply a ($size, $line-height, $letter-spacing, $weight) tuple
+// -----------------------------------------------------------------------------
+@mixin type($scale) {
+  font-size: list.nth($scale, 1);
+  line-height: list.nth($scale, 2);
+  letter-spacing: list.nth($scale, 3);
+  font-weight: list.nth($scale, 4);
+  font-family: $font-family-base;
+}
+
+// -----------------------------------------------------------------------------
+// GLASS / BENTO CARD — the signature translucent card used across every screen
+// -----------------------------------------------------------------------------
+@mixin glass-card($radius: $radius-xl, $shadow: $shadow-card-blue, $bg: $color-surface-card, $border: $border-glass) {
+  background-color: $bg;
+  backdrop-filter: blur($blur-card);
+  -webkit-backdrop-filter: blur($blur-card);
+  border: $border;
+  border-radius: $radius;
+  box-shadow: $shadow;
+}
+
+// -----------------------------------------------------------------------------
+// BUTTONS
+// -----------------------------------------------------------------------------
+@mixin button-reset {
+  appearance: none;
+  border: none;
+  background: none;
+  font-family: $font-family-base;
+  cursor: pointer;
+  touch-action: manipulation;
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+}
+
+@mixin focus-ring($color: $color-brand-blue) {
+  outline: 2px solid $color;
+  outline-offset: 2px;
+}
+
+// -----------------------------------------------------------------------------
+// LAYOUT HELPERS
+// -----------------------------------------------------------------------------
+@mixin flex-center($gap: 0) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  @if $gap != 0 {
+    gap: $gap;
+  }
+}
+
+@mixin flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+@mixin visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+// -----------------------------------------------------------------------------
+// LINE CLAMP — for card descriptions that must not overflow their bento box
+// -----------------------------------------------------------------------------
+@mixin line-clamp($lines) {
+  display: -webkit-box;
+  -webkit-line-clamp: $lines;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+// -----------------------------------------------------------------------------
+// SAFE-AREA — iPhone notch / home-indicator aware padding for fixed elements
+// -----------------------------------------------------------------------------
+@mixin safe-area-bottom($extra: 0px) {
+  padding-bottom: calc(#{$extra} + env(safe-area-inset-bottom));
+}
+
+@mixin safe-area-top($extra: 0px) {
+  padding-top: calc(#{$extra} + env(safe-area-inset-top));
+}

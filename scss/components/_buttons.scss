@@ -1,0 +1,173 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+// -----------------------------------------------------------------------------
+// BUTTON — base
+// BEM: .btn, .btn__icon, .btn__label, .btn--primary, .btn--secondary, ...
+// -----------------------------------------------------------------------------
+.btn {
+  @include button-reset;
+  @include flex-center($space-2);
+  border-radius: $radius-full;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+  white-space: nowrap;
+
+  &:active {
+    transform: scale(0.97);
+  }
+}
+
+.btn__icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  width: 1em;
+  height: 1em;
+}
+
+.btn__label {
+  @include type($type-label);
+}
+
+// --- Primary: large gradient CTA pill (e.g. "Generate Lesson", "Get Started") ---
+.btn--primary {
+  background-image: $gradient-cta;
+  color: $color-text-on-brand;
+  padding: $space-4 $space-8;
+  box-shadow: $shadow-button-purple, $shadow-inset-sheen;
+
+  .btn__label {
+    @include type($type-button-lg);
+    color: $color-text-on-brand;
+  }
+}
+
+// Smaller primary pill (e.g. "Get Started" on Onboarding, "Complete Setup")
+.btn--primary-sm {
+  background-image: $gradient-cta;
+  color: $color-text-on-brand;
+  padding: $space-4 $space-6;
+  box-shadow: $shadow-button-blue;
+
+  .btn__label {
+    @include type($type-label);
+    color: $color-text-on-brand;
+  }
+}
+
+.btn--primary-alt {
+  background-image: $gradient-cta-alt;
+  color: $color-text-on-brand;
+  padding: $space-4 $space-8;
+  box-shadow: $shadow-button-purple;
+
+  .btn__label {
+    @include type($type-label);
+    color: $color-text-on-brand;
+  }
+
+  .btn__icon {
+    color: $color-text-on-brand;
+  }
+}
+
+.btn--full {
+  width: 100%;
+}
+
+// --- Secondary: outline pill (unselected segmented option, "Activity") ---
+.btn--secondary {
+  background-color: $color-surface-app;
+  border: 1px solid $color-ink-300;
+  color: $color-ink-900;
+  padding: $space-3 $space-5;
+
+  .btn__label {
+    color: $color-ink-900;
+  }
+}
+
+// --- Segmented control: selected state (e.g. "Lecture" format toggle) ---
+.btn--segmented-selected {
+  background-color: $color-brand-blue;
+  color: $color-text-on-blue-chip;
+  padding: $space-3 $space-5;
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.05);
+
+  .btn__label {
+    color: $color-text-on-blue-chip;
+  }
+}
+
+// --- Solid: flat brand-blue action button for compact card CTAs (e.g.
+// "Review Changes" on a notification, "+ New" in a toolbar). Distinct from
+// .btn--segmented-selected (a *toggle state*, not a standalone action) —
+// those two buttons were previously borrowing that class plus inline
+// color overrides just to get a solid blue button with white text. ---
+.btn--solid-blue {
+  background-color: $color-brand-blue-dark;
+  color: $color-text-on-brand;
+  padding: $space-3 $space-5;
+
+  .btn__label {
+    color: $color-text-on-brand;
+  }
+
+  .btn__icon,
+  .material-symbols-outlined {
+    color: $color-text-on-brand;
+  }
+}
+
+// --- Text/link button (e.g. "View all" with chevron) ---
+.btn--text {
+  padding: 0;
+  gap: $space-1;
+  color: $color-brand-blue-dark;
+
+  .btn__label {
+    color: $color-brand-blue-dark;
+  }
+
+  .btn__icon {
+    width: 7px;
+    height: 12px;
+  }
+}
+
+// --- Icon-only circular button (nav bar icon buttons, close/back) ---
+.btn--icon-only {
+  width: 40px;
+  height: 40px;
+  border-radius: $radius-full;
+  color: $color-ink-900;
+
+  &.btn--icon-only-lg {
+    width: 56px;
+    height: 56px;
+  }
+}
+
+.btn--icon-ghost {
+  background: rgba(255, 255, 255, 0.5);
+}
+
+// --- Large circular action buttons (Classroom Mode central controls) ---
+.btn--circle-lg {
+  width: 163px;
+  height: 163px;
+  flex-direction: column;
+  gap: $space-4;
+  border-radius: $radius-xl;
+  background-color: rgba(255, 255, 255, 0.08);
+  color: $color-text-on-dark;
+
+  .btn__label {
+    color: $color-text-on-dark;
+  }
+}
+
+.btn:disabled,
+.btn[aria-disabled='true'] {
+  opacity: 0.5;
+  pointer-events: none;
+}

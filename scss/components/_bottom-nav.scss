@@ -1,0 +1,114 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+// -----------------------------------------------------------------------------
+// BOTTOM NAVIGATION — floating pill nav, rendered by <app-bottom-nav>.
+// Per the Figma file's own annotations ("Hidden on md, visible on mobile" /
+// "hidden on md and up based on design system rules for responsive pivot"),
+// this bar is a mobile/tablet-only pattern — on desktop it is not shown at
+// all (a future desktop nav is out of scope per the brief: desktop only
+// needs to gracefully scale, not gain new navigation chrome).
+// -----------------------------------------------------------------------------
+.app-bottom-nav {
+  position: fixed;
+  left: 5%;
+  right: 5%;
+  bottom: $space-5;
+  z-index: 40;
+  max-width: $bottom-nav-max-width;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding: 13px $space-4;
+  border-radius: $radius-full;
+  background-color: rgba(246, 242, 250, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur($blur-navbar);
+  -webkit-backdrop-filter: blur($blur-navbar);
+  box-shadow: $shadow-nav-bar;
+
+  @include desktop {
+    display: none;
+  }
+}
+
+.app-bottom-nav__link {
+  @include button-reset;
+  @include flex-center;
+  position: relative;
+  width: $bottom-nav-item-size;
+  height: $bottom-nav-item-size;
+  border-radius: $radius-full;
+  color: $color-ink-900;
+  flex-shrink: 0;
+
+  .app-bottom-nav__icon {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+.app-bottom-nav__link[aria-current='page'] {
+  background-color: $color-brand-purple;
+  color: $color-text-on-brand-soft;
+  box-shadow: $shadow-nav-active;
+}
+
+// Classroom Mode uses a different, wider bottom bar (record / stop controls)
+// rather than the 4-icon nav — kept as a distinct component so it never
+// collides with .app-bottom-nav rules.
+.classroom-controls {
+  position: fixed;
+  left: 5%;
+  right: 5%;
+  bottom: $space-5;
+  max-width: $bottom-nav-max-width;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+  padding: $space-2;
+  border-radius: $radius-full;
+  background-color: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur($blur-navbar);
+  -webkit-backdrop-filter: blur($blur-navbar);
+}
+
+.classroom-controls__primary {
+  flex: 1;
+  @include flex-center($space-2);
+  height: 56px;
+  border-radius: $radius-full;
+  // Was previously duplicated inline per-page (gradient/shadow/border/font
+  // all hardcoded in the HTML) instead of living here — $gradient-cta is
+  // the same blue-to-purple token used by every other primary CTA in the
+  // app, so this button now matches them instead of a bespoke one-off.
+  background-image: $gradient-cta;
+  box-shadow: 0 8px 16px rgba(99, 44, 229, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: $color-text-on-brand;
+
+  .btn__label {
+    font-family: $font-family-base;
+    font-weight: $font-weight-bold;
+    font-size: 18px;
+    color: $color-text-on-brand;
+  }
+
+  .material-symbols-outlined {
+    font-size: 16px;
+    color: $color-text-on-brand;
+  }
+}
+
+.classroom-controls__icon-btn {
+  @include button-reset;
+  @include flex-center;
+  width: 56px;
+  height: 56px;
+  border-radius: $radius-full;
+  color: $color-text-on-dark;
+  flex-shrink: 0;
+}

@@ -1,0 +1,230 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+// -----------------------------------------------------------------------------
+// CLASSROOM MODE (Figma node 17:3773)
+// Immersive, presenter-facing dark screen — its own bg tone (#121214),
+// distinct from Splash's #1b1b20 and AI Loading's #303035; kept faithful
+// rather than unified, since Figma specifies each separately.
+// -----------------------------------------------------------------------------
+.classroom {
+  min-height: 100vh;
+  background-color: #121214;
+  color: $color-text-on-dark;
+  display: flex;
+  flex-direction: column;
+}
+
+.classroom-header {
+  height: $header-height;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 $space-5;
+  background-color: rgba(255, 255, 255, 0.05);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur($blur-header);
+}
+
+.classroom-header__brand {
+  @include flex-center($space-2);
+
+  .material-symbols-outlined { color: #c3d4ff; }
+  span.app-header__wordmark { color: #fff; }
+}
+
+.classroom-header__actions {
+  @include flex-center($space-3);
+}
+
+.classroom-live {
+  @include flex-center($space-1);
+  padding: 5px $space-3;
+  border-radius: $radius-full;
+  background-color: rgba(239, 68, 68, 0.2);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  @include type($type-caption);
+  color: #f87171;
+}
+
+.classroom-live__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: $radius-full;
+  background-color: #ef4444;
+  animation: live-pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes live-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+.classroom-header__icon-btn {
+  @include button-reset;
+  @include flex-center;
+  width: 40px;
+  height: 40px;
+  border-radius: $radius-full;
+  background-color: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(6px);
+  color: #fff;
+}
+
+.classroom-canvas {
+  flex: 1;
+  overflow-y: auto;
+  padding: $space-6 $space-5 $space-12;
+  display: flex;
+  flex-direction: column;
+  gap: $space-8;
+
+  @include tablet {
+    padding-left: $space-8;
+    padding-right: $space-8;
+  }
+}
+
+.slide-preview {
+  position: relative;
+  border-radius: $radius-2xl;
+  overflow: hidden;
+  height: 192px;
+  background-color: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur($blur-header);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  @include tablet {
+    height: 280px;
+  }
+}
+
+.slide-preview__bg {
+  position: absolute;
+  inset: 0;
+  opacity: 0.4;
+  object-fit: cover;
+  width: 100%;
+  height: 100%;
+}
+
+.slide-preview__top {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  padding: $space-2;
+}
+
+.slide-preview__pill {
+  @include flex-center($space-1);
+  padding: 5px $space-3;
+  border-radius: $radius-full;
+  background-color: rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(6px);
+  @include type($type-caption);
+  color: #fff;
+}
+
+.slide-preview__bottom {
+  position: relative;
+  z-index: 1;
+  padding: $space-4;
+  background-image: linear-gradient(to top, rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0));
+  border-radius: 0 0 $radius-xl $radius-xl;
+}
+
+.slide-preview__title {
+  font-family: $font-family-base;
+  font-weight: $font-weight-semibold;
+  font-size: 24px;
+  line-height: 32px;
+  color: #fff;
+}
+
+.slide-preview__subtitle {
+  @include type($type-body);
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.classroom-controls-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: $space-8;
+}
+
+.voice-orb {
+  position: relative;
+  width: 160px;
+  height: 160px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.voice-orb__glow {
+  position: absolute;
+  inset: 0;
+  border-radius: $radius-full;
+  background-image: linear-gradient(135deg, rgba(99, 44, 229, 0.4), rgba(0, 88, 188, 0.4));
+  filter: blur(6px);
+}
+
+.voice-orb__ring {
+  position: relative;
+  z-index: 1;
+  width: 128px;
+  height: 128px;
+  border-radius: $radius-full;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  background-color: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur($blur-header);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: $space-1;
+
+  .material-symbols-outlined {
+    font-size: 28px;
+  }
+}
+
+.voice-orb__label {
+  @include type($type-caption);
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.action-grid {
+  display: flex;
+  gap: $space-4;
+  width: 100%;
+  max-width: 448px;
+}
+
+.action-grid .btn--circle-lg {
+  flex: 1;
+  width: auto;
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: $radius-2xl;
+  background-color: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(6px);
+}
+
+.action-grid__icon {
+  @include flex-center;
+  width: 48px;
+  height: 48px;
+  border-radius: $radius-full;
+  background-color: rgba(255, 255, 255, 0.1);
+}
